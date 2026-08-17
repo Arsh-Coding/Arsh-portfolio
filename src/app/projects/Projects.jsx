@@ -7,22 +7,31 @@ import { ExternalLink, Github } from 'lucide-react';
 const projectsData = [
     {
         id: 1,
+        title: 'Ride Hailing White Labeling Service',
+        description:
+            'Architected a scheduled ride booking system with real-time driver matching, precise pickup-time selection, and automated backend scheduling logic. Integrated Google Maps APIs for live address autocomplete, route calculation, and geolocation mapping.',
+        image: '/assets/userweb-project.png',
+        link: 'https://userweb.blackbadgetransportation.com/en/home', // Replace with live demo link if available
+        tags: ['Node.js', 'Express', 'Google Maps API', 'Microservices'],
+    },
+    {
+        id: 2,
         title: 'Women In Workforce',
         description:
             'The premier platform dedicated to empowering and promoting women in the workplace. Our platform is designed to connect talented and ambitious women with diverse employment opportunities across the United Kingdom, Europe, and India.',
         image: '/assets/projectW.jpg',
         link: 'https://women-at-work.vercel.app/',
-        github: '#',
+        github: 'https://github.com/Arsh-Coding/WomenAtWork',
         tags: ['React', 'Node.js', 'MongoDB', 'Express', 'Job Portal'],
     },
     {
-        id: 2,
+        id: 3,
         title: 'Chat App Socket.io',
         description:
             'Chat application built with the power of MERN Stack and Socket.io for real-time communication. This app allows users to create accounts, exchange messages instantly with other users in a seamless and interactive environment.',
         image: '/assets/chatproject.jpg',
-        link: '#',
-        github: '#',
+        link: 'https://chat-app-whiz-chat-1.onrender.com/',
+        github: 'https://github.com/Arsh-Coding/Chat-App-Whiz-Chat',
         tags: ['MERN Stack', 'Socket.io', 'Real-time'],
     },
 ];
@@ -61,15 +70,17 @@ const ProjectCard = ({ project, priority }) => {
                     >
                         <ExternalLink size={20} />
                     </a>
-                    <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-3 bg-white rounded-full text-slate-900 hover:bg-blue-500 hover:text-white transition-colors"
-                        title="View Code"
-                    >
-                        <Github size={20} />
-                    </a>
+                    {project.github && (
+                        <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-3 bg-white rounded-full text-slate-900 hover:bg-blue-500 hover:text-white transition-colors"
+                            title="View Code"
+                        >
+                            <Github size={20} />
+                        </a>
+                    )}
                 </div>
             </div>
 
