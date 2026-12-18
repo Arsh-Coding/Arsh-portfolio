@@ -1,23 +1,21 @@
 import Hero from './components/Hero';
-import Navbar from './components/Navbar';
+import Metrics from './components/Metrics';
+import Work from './components/Project';
+import Experience from './components/Experience';
+import Stack from './components/Stack';
 import About from './components/About';
 import Contact from './components/Contact';
-import Project from './components/Project';
 
 export default function Home() {
   return (
-    <div className="bg-[#0F172A] text-white min-h-screen w-full">
-      <div className="w-full flex justify-center">
-        <div className="w-full max-w-[80%] ">
-          <Navbar />
-          <Hero />
-        </div>
-      </div>
-
+    <>
+      <Hero />
+      <Metrics />
+      <Work />
+      <Experience />
+      <Stack />
       <About />
-      <Project />
-
       <Contact />
-    </div>
+    </>
   );
 }

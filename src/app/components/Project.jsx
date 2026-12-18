@@ -1,171 +1,160 @@
-'use client';
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Car, Briefcase, MessageSquare, Plus, ArrowRight } from 'lucide-react';
-import Image from 'next/image';
+import { ArrowUpRight, Github } from 'lucide-react';
+import { profile, projects } from '../data/profile';
+import BrowserFrame from './BrowserFrame';
+import Reveal from './Reveal';
+import { ButtonLink, Em, SectionHeading } from './ui';
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i = 1) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: 0.1 * i,
-      duration: 0.6,
-      ease: 'easeOut',
-    },
-  }),
-};
-
-const projects = [
-  {
-    id: 1,
-    title: 'Ride Hailing Platform',
-    description: 'Scheduled booking, driver matching, Google Maps integration',
-    icon: Car,
-    tags: ['Next.js', 'Node', 'Stripe'],
-    image: '/assets/chatproject.jpg', // Placeholder for Ride Hailing
-    link: '#',
-  },
-  {
-    id: 2,
-    title: 'Women at Workforce',
-    description: 'MERN job portal · 200+ users · JWT auth, RBAC',
-    icon: Briefcase,
-    tags: ['React', 'MongoDB', 'Redux'],
-    image: '/assets/projectW.jpg',
-    link: 'https://women-at-work.vercel.app/',
-  },
-  {
-    id: 3,
-    title: 'Real-Time Chat',
-    description: 'Socket.io · 100+ concurrent users · bcrypt auth',
-    icon: MessageSquare,
-    tags: ['Socket.io', 'Node'],
-    image: '/assets/chatproject.jpg',
-    link: '#',
-  },
-];
-
-const ProjectCard = ({ project, customIndex }) => {
-  const Icon = project.icon;
-  
+export function ProjectCase({ project, reverse = false, detailed = false }) {
   return (
-    <motion.a
-      href={project.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group relative border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] rounded-2xl p-8 flex flex-col overflow-hidden transition-all duration-[350ms] ease-out hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(99,102,241,0.15)] cursor-pointer min-h-[320px]"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      custom={customIndex}
-      variants={fadeInUp}
+    <article
+      aria-labelledby={`${project.slug}-title`}
+      className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
     >
-      {/* Background Image Layer (Hover) */}
-      <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-25 translate-y-4 group-hover:translate-y-0 scale-105 group-hover:scale-100 transition-all duration-[400ms] ease-out">
-        <Image
-          src={project.image}
-          alt={project.title}
-          fill
-          className="object-cover"
-        />
-      </div>
-      
-      {/* Gradient Scrim (Hover) */}
-      <div className="absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-all duration-[400ms] ease-out" 
-           style={{ background: 'linear-gradient(to top, rgba(10,10,20,0.95), rgba(10,10,20,0.4))' }} />
-
-      {/* Content Container */}
-      <div className="relative z-20 flex flex-col h-full justify-between">
-        <div>
-          {/* Icon Badge */}
-          <div className="w-12 h-12 rounded-2xl bg-[#6366f1]/15 flex items-center justify-center mb-6 transition-all duration-[350ms] ease-out group-hover:opacity-0 group-hover:scale-90 group-hover:-translate-y-2 origin-top-left">
-            <Icon className="text-[#818cf8]" size={24} />
-          </div>
-          
-          <div className="transition-all duration-[350ms] ease-out group-hover:-translate-y-12">
-            <h3 className="text-white font-bold text-[22px] mb-3 leading-tight drop-shadow-sm">
-              {project.title}
-            </h3>
-            
-            <p className="text-[#a5b4fc] text-[14px] leading-relaxed mb-6 drop-shadow-sm line-clamp-2">
-              {project.description}
-            </p>
-            
-            <div className="flex flex-wrap gap-2">
-              {project.tags.map((tag, i) => (
-                <span key={i} className="px-3 py-1 rounded-full border border-[rgba(255,255,255,0.15)] text-[#e0e7ff] text-[11px] uppercase tracking-wide font-semibold bg-[rgba(255,255,255,0.05)] backdrop-blur-sm">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* CTA (Hover) */}
-        <div className="absolute bottom-0 left-0 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-[350ms] ease-out delay-75">
-          <span className="flex items-center text-[#818cf8] font-bold text-[14px] uppercase tracking-wide">
-            View project <ArrowRight size={18} className="ml-2 transition-transform duration-[350ms] group-hover:translate-x-1" />
-          </span>
-        </div>
-      </div>
-    </motion.a>
-  );
-};
-
-const Project = () => {
-  return (
-    <section id="projects" className="w-full bg-[#0a0a12] text-white py-24">
-      <div className="w-full max-w-[80%] mx-auto px-6 lg:px-0">
-        {/* Section Header */}
-        <motion.div
-          className="mb-12"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={fadeInUp}
+      <Reveal className={`lg:col-span-5 ${reverse ? 'lg:order-2' : ''}`}>
+        <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-mute">
+          <span className="text-accent">{project.index}</span>
+          <span aria-hidden="true" className="h-px w-8 bg-line-2" />
+          <span>{project.kind}</span>
+        </p>
+        <h3
+          id={`${project.slug}-title`}
+          className="mt-5 font-display text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1] tracking-[-0.035em] text-ink"
         >
-          <p className="text-[#6366f1] font-bold text-[12px] tracking-[0.2em] uppercase mb-3">
-            Selected Work
-          </p>
-          <h2 className="text-4xl font-bold text-white tracking-tight">
-            Projects
-          </h2>
-        </motion.div>
+          {project.title}
+        </h3>
+        <p className="mt-5 text-lg leading-relaxed text-ink-2">{project.summary}</p>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} customIndex={index + 1} />
-          ))}
-
-          {/* Card 4 (More on GitHub) */}
-          <motion.a
-            href="https://github.com/Arsh-Coding"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group relative border border-[rgba(99,102,241,0.2)] bg-[rgba(99,102,241,0.02)] rounded-2xl p-8 flex flex-col justify-center items-center text-center transition-all duration-[350ms] ease-out hover:-translate-y-1 hover:border-[rgba(99,102,241,0.5)] hover:shadow-[0_8px_30px_rgba(99,102,241,0.15)] cursor-pointer min-h-[320px]"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            custom={4}
-            variants={fadeInUp}
-          >
-            <div className="w-14 h-14 rounded-2xl bg-[#6366f1]/15 flex items-center justify-center mb-6 transition-colors duration-[350ms] group-hover:bg-[#6366f1]/30">
-              <Plus className="text-[#818cf8]" size={28} />
+        <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
+          {project.outcomes.map((o) => (
+            <div key={o.label} className="flex flex-col-reverse justify-end bg-card p-4 md:p-5">
+              <dt className="mt-1.5 text-sm leading-snug text-mute">{o.label}</dt>
+              <dd className="font-display text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold leading-none tracking-[-0.03em] text-ink">
+                {o.value}
+              </dd>
             </div>
-            <h3 className="text-[#e0e7ff] font-bold text-[22px] mb-2 leading-tight transition-all duration-[350ms] group-hover:text-white">
-              More on GitHub
-            </h3>
-            <p className="text-[#a5b4fc] text-[14px] transition-colors duration-[350ms] group-hover:text-[#c7d2fe]">
-              View all repositories &rarr;
-            </p>
-          </motion.a>
+          ))}
+        </dl>
+
+        {detailed ? (
+          <ul className="mt-8 space-y-3">
+            {project.built.map((item) => (
+              <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-ink-2">
+                <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-[1px] bg-accent" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        <p className="mt-7 font-mono text-xs leading-relaxed text-mute">
+          {project.stack.join('  ·  ')}
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href={project.live} external>
+            View live
+          </ButtonLink>
+          {project.code ? (
+            <ButtonLink href={project.code} external variant="secondary" icon={Github} arrow={false}>
+              Source
+            </ButtonLink>
+          ) : null}
         </div>
+      </Reveal>
+
+      <Reveal delay={0.1} className={`lg:col-span-7 ${reverse ? 'lg:order-1' : ''}`}>
+        <BrowserFrame
+          href={project.live}
+          urlLabel={project.liveLabel}
+          image={project.image}
+          title={project.title}
+        />
+      </Reveal>
+    </article>
+  );
+}
+
+export function ProjectList({ detailed = false }) {
+  return (
+    <div className="flex flex-col gap-24 md:gap-32">
+      {projects.map((project, i) => (
+        <ProjectCase key={project.slug} project={project} reverse={i % 2 === 1} detailed={detailed} />
+      ))}
+    </div>
+  );
+}
+
+export function GithubRow() {
+  return (
+    <Reveal>
+      <a
+        href={profile.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group flex flex-col gap-4 border-y border-line py-8 transition-colors hover:border-ink sm:flex-row sm:items-center sm:justify-between"
+      >
+        <span className="flex items-center gap-4">
+          <span className="grid size-12 place-items-center rounded-full border border-line bg-card transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+            <Github aria-hidden="true" className="size-5" />
+          </span>
+          <span>
+            <span className="block font-display text-2xl font-semibold tracking-[-0.02em] text-ink md:text-3xl">
+              More experiments on GitHub
+            </span>
+            <span className="font-mono text-xs text-mute">{profile.githubLabel}</span>
+          </span>
+        </span>
+        <span className="inline-flex items-center gap-2 text-[15px] font-medium text-ink">
+          Browse repositories
+          <ArrowUpRight
+            aria-hidden="true"
+            className="size-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </span>
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+    </Reveal>
+  );
+}
+
+export default function Work() {
+  return (
+    <section id="work" aria-labelledby="work-title" className="py-24 md:py-32">
+      <div className="shell">
+        <SectionHeading
+          id="work-title"
+          index="01"
+          label="Selected work"
+          title={
+            <>
+              Shipped, live <Em>and</Em> measured.
+            </>
+          }
+          intro="Three products real people use, each with the numbers to back it up."
+          action={
+            <ButtonLink href="/projects" variant="secondary">
+              All project details
+            </ButtonLink>
+          }
+        />
+
+        <div className="mt-20 md:mt-24">
+          <ProjectList />
+        </div>
+
+        <div className="mt-24 md:mt-28">
+          <GithubRow />
+        </div>
+
+        <Reveal className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl bg-ink p-8 text-paper md:flex-row md:items-center md:p-10">
+          <p className="max-w-xl font-display text-2xl font-medium leading-snug tracking-[-0.02em] md:text-3xl">
+            Want the architecture behind these? I&apos;m happy to walk you through it on a call.
+          </p>
+          <ButtonLink href="/contact" variant="invert" size="lg" className="shrink-0">
+            Let&apos;s talk
+          </ButtonLink>
+        </Reveal>
       </div>
     </section>
   );
-};
-
-export default Project;
+}

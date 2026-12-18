@@ -1,87 +1,58 @@
-'use client';
+import { principles } from '../data/profile';
+import Reveal from './Reveal';
+import { ButtonLink, Em, Eyebrow } from './ui';
 
-import { motion } from 'framer-motion';
-
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i = 1) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: 0.1 * i,
-      duration: 0.6,
-      ease: 'easeOut',
-    },
-  }),
-};
+export function Principles() {
+  return (
+    <ol className="border-b border-line">
+      {principles.map((p, i) => (
+        <Reveal
+          as="li"
+          key={p.title}
+          delay={i * 0.06}
+          className="grid gap-3 border-t border-line py-8 sm:grid-cols-[4rem_1fr] sm:gap-6"
+        >
+          <span className="font-mono text-sm text-accent">0{i + 1}</span>
+          <div>
+            <h3 className="font-display text-2xl font-semibold tracking-[-0.025em] text-ink md:text-[1.75rem]">
+              {p.title}
+            </h3>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink-2">{p.body}</p>
+          </div>
+        </Reveal>
+      ))}
+    </ol>
+  );
+}
 
 export default function About() {
   return (
-    <motion.section
-      id="about"
-      className="w-full bg-transparent text-white py-24"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      variants={fadeInUp}
-    >
-      <div className="w-full max-w-[80%] mx-auto px-6 lg:px-0">
-        <div className="grid md:grid-cols-2 gap-16 items-start">
-          {/* Left Column */}
-          <motion.div
-            className="flex flex-col"
-            variants={fadeInUp}
+    <section id="about" aria-labelledby="about-title" className="border-t border-line py-24 md:py-32">
+      <div className="shell grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+        <Reveal className="lg:col-span-5">
+          <Eyebrow index="04">About</Eyebrow>
+          <h2
+            id="about-title"
+            className="mt-5 font-display text-[clamp(2.4rem,5vw,4.25rem)] font-semibold leading-[0.95] tracking-[-0.035em] text-ink"
           >
-            <div className="mb-6">
-              <p className="text-[#7477FF] font-semibold text-xs tracking-[0.2em] uppercase mb-3">
-                About Me
-              </p>
-              <h2 className="text-3xl md:text-4xl font-bold text-white leading-tight">
-                The person behind the code
-              </h2>
-            </div>
+            Payments retry. Networks fail. <Em>Nobody should notice.</Em>
+          </h2>
+          <p className="mt-7 text-lg leading-relaxed text-ink-2">
+            I&apos;m Arshpreet, a full-stack engineer in Mohali, India. Most of my work sits where
+            bugs are expensive: money moving, drivers being matched, messages that have to arrive. I
+            joined JungleWorks as a trainee and went full-time in six months.
+          </p>
+          <div className="mt-9">
+            <ButtonLink href="/about" variant="secondary">
+              More about me
+            </ButtonLink>
+          </div>
+        </Reveal>
 
-            <p className="text-gray-400 text-[15px] leading-relaxed max-w-[420px] mb-4">
-              Backend-focused engineer building <span className="text-white font-medium">Node.js microservices</span> at JungleWorks. Promoted to full-time in 9 months. Focused on reliability at scale — payments, real-time systems, and clean APIs.
-            </p>
-
-            <p className="text-gray-400 text-[15px] leading-relaxed max-w-[420px] mb-8">
-              Prior experience building full-stack applications using the <span className="text-white font-medium">MERN stack</span> across client-facing products. Passionate about solving complex problems and integrating third-party systems seamlessly.
-            </p>
-
-            <p className="text-gray-500 text-[14px]">
-              B.Tech CSE - Rayat Bahra University, 2025
-            </p>
-          </motion.div>
-
-          {/* Right Column (Cards) */}
-          <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-            variants={fadeInUp}
-          >
-            {/* Card 1 */}
-            <div className="border border-[#272B36] bg-[#141A28] rounded-xl p-5 hover:border-gray-500 transition-colors">
-              <h3 className="text-white font-bold text-[17px]">~30% API latency</h3>
-              <p className="text-gray-500 text-sm mt-1">ride-hailing backend</p>
-            </div>
-            {/* Card 2 */}
-            <div className="border border-[#272B36] bg-[#141A28] rounded-xl p-5 hover:border-gray-500 transition-colors">
-              <h3 className="text-white font-bold text-[17px]">10K+ transactions</h3>
-              <p className="text-gray-500 text-sm mt-1">zero dup-charge</p>
-            </div>
-            {/* Card 3 */}
-            <div className="border border-[#272B36] bg-[#141A28] rounded-xl p-5 hover:border-gray-500 transition-colors">
-              <h3 className="text-white font-bold text-[17px]">50+ bugs fixed</h3>
-              <p className="text-gray-500 text-sm mt-1">distributed systems</p>
-            </div>
-            {/* Card 4 */}
-            <div className="border border-[#272B36] bg-[#141A28] rounded-xl p-5 hover:border-gray-500 transition-colors">
-              <h3 className="text-white font-bold text-[17px]">99%+ delivery</h3>
-              <p className="text-gray-500 text-sm mt-1">async event handling</p>
-            </div>
-          </motion.div>
+        <div className="lg:col-span-7 lg:pt-2">
+          <Principles />
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
